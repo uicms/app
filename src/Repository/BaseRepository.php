@@ -1154,7 +1154,7 @@ class BaseRepository extends ServiceEntityRepository
             foreach($selection as $id) {
                 $row = $this->find($id);
                 
-                if($row->getIsDir() && $this->count(['dir'=>$id])) {
+                if($row->isIsDir() && $this->count(['dir'=>$id])) {
                     $exception = 'dir_not_empty';
                     break;
                 }
